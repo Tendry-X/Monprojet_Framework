@@ -8,10 +8,13 @@ import org.springframework.context.annotation.Configuration;
 public class FilterConfig {
 
     @Bean
-    public FilterRegistrationBean<FrontFilter> frontFilter() {
+    public FilterRegistrationBean<FrontFilter> loggingFilter() {
         FilterRegistrationBean<FrontFilter> registrationBean = new FilterRegistrationBean<>();
+
         registrationBean.setFilter(new FrontFilter());
-        registrationBean.addUrlPatterns("/*");
+        registrationBean.addUrlPatterns("/*"); // Filtrer toutes les URLs
+        registrationBean.setOrder(1); // priorité du filtre
+
         return registrationBean;
     }
 }
